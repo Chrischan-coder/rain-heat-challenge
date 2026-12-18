@@ -18,6 +18,7 @@ button,select{background:#172b40;color:var(--ink);border-color:var(--line)}butto
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#081522e8 0%,#08152298 27%,transparent 62%),linear-gradient(0deg,#07152288,transparent 38%)}.hero-copy{position:absolute;inset:0 auto 0 0;max-width:42%;padding:clamp(18px,3vw,38px);z-index:1;justify-content:end}.hero .kicker{color:#8adcf4}.hero h2{color:#f2f7ff;text-shadow:0 2px 12px #0008}.hero p{color:#d1e0ee}.hero .scene{display:none}.metric strong{color:var(--green)}.kicker{color:#66cde8}a{color:#79d6ef}.field output{color:#70d5ed}.metric:nth-child(4) strong{color:#bca5f4}
 @media(max-width:570px){.hero{min-height:300px;background-position:57% center}.hero-copy{max-width:75%;padding:16px}.hero:after{background:linear-gradient(90deg,#081522ce,transparent 90%),linear-gradient(0deg,#07152288,transparent 70%)}}
 </style>
+<style>.compare-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,1fr);gap:14px}.compare-grid .stage p{color:var(--muted)}.compare-grid input[type=checkbox]:disabled{opacity:.45}.compare-grid input[type=range]{accent-color:#58c8e7}@media(max-width:850px){.compare-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -86,8 +87,18 @@ button,select{background:#172b40;color:var(--ink);border-color:var(--line)}butto
 <section class="card pad"><div class="cardhead"><h2>阶段能量汇总</h2><button id="csv">导出 CSV</button></div><div class="tablewrap"><table><thead><tr><th>阶段</th><th>电负荷 kWh</th><th>热需求 kWh</th><th>外购电 kWh</th><th>回收热 kWh</th></tr></thead><tbody id="stageTable"></tbody></table></div></section>
 </div></div></section>
 <dialog id="gateDialog" style="background:#102235;color:#e4edf7;border:1px solid #35627d;border-radius:16px;padding:24px;width:min(360px,90vw)"><form id="gateForm"><h2>方案对比准入</h2><p class="muted" style="margin:8px 0">请输入四位准入码以进入方案对比。</p><input id="gateCode" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required aria-label="准入码" style="width:100%;padding:10px;background:#0a1726;color:white;border:1px solid #35627d;border-radius:8px"><p id="gateError" role="alert" style="color:#ffb77e;min-height:24px"></p><div class="actions"><button type="submit" class="primary">验证进入</button><button id="gateCancel" type="button">取消</button></div></form></dialog>
-<section class="page" id="compare" hidden><div class="heading"><div><div class="kicker">SCENARIO COMPARISON</div><h1>方案对比</h1><p class="muted">比较已保存场景的外购电量与热回收量</p></div><div class="actions"><button data-go="sim" class="primary">调整并保存方案</button></div></div>
-<section class="card pad"><div class="cardhead"><h2>保存的方案</h2><span class="muted small" id="count"></span></div><p class="muted small" style="margin-bottom:12px">使用每行的分享按钮发送方案链接。准入码仅为前端界面验证，请勿用于保密数据。接收者验证准入码后可导入对比。<button id="lockCompare" style="margin-left:8px">退出准入</button></p><div id="compareShare" hidden class="notice"><label for="compareUrl">复制方案链接</label><input id="compareUrl" readonly style="width:100%;padding:8px"><button id="copyCompare">复制链接</button><span id="copyStatus" role="status"></span></div><div id="compareBars"></div><div class="tablewrap"><table><thead><tr><th>方案</th><th>外购电 kWh</th><th>回收热 kWh</th><th>弃风弃光 kWh</th><th>外购电差额 kg CO₂</th><th>操作</th></tr></thead><tbody id="compareTable"></tbody></table></div><p class="notice" style="margin-top:12px">外购电差额按同一负荷下全电供热基准计算。初始电池电量的补充成本与排放未计入，比较时请核对期末 SOC。</p></section></section>
+<section class="page" id="compare" hidden>
+<div class="heading"><div><div class="kicker">SCENARIO COMPARISON</div><h1>方案对比</h1><p class="muted">自由选择最多五个方案，查看 24 小时功率折线</p></div><div class="actions"><button data-go="sim" class="primary">调整并保存方案</button><button id="lockCompare">退出准入</button></div></div>
+<div class="compare-grid">
+<section class="card pad"><div class="cardhead"><div><h2>时序折线对比</h2><p class="muted small">每条折线对应一个选中的方案</p></div></div>
+<label class="muted small" for="compareMetric">对比指标</label><select id="compareMetric"><option value="grid">外购电功率 · kW</option><option value="electric">电负荷 · kW</option><option value="heat">热需求 · kW</option><option value="recovered">回收热功率 · kW</option><option value="renew">风光出力 · kW</option><option value="soc">电池 SOC · %</option></select>
+<div id="compareLines" class="chart" style="margin-top:12px"></div><div id="lineLegend" class="legend"></div>
+<label class="muted small" for="compareHour">查看时刻 <b id="compareHourLabel">12:00</b></label><input id="compareHour" type="range" min="0" max="23" value="12" style="width:100%"><div id="hourValues"></div></section>
+<section class="card pad"><div class="cardhead"><h2>选择方案</h2><span id="selectionCount" class="tag"></span></div><p class="muted small">勾选需要对比的方案，可随时取消或更换。</p><div class="actions" style="margin:10px 0"><button id="clearSelection">清空选择</button></div><div id="scenarioChoices"></div></section>
+</div>
+<section class="card pad" style="margin-top:14px"><div class="cardhead"><h2>所选方案汇总</h2><span id="count" class="muted small"></span></div>
+<div id="compareShare" hidden class="notice"><label for="compareUrl">复制方案链接</label><input id="compareUrl" readonly style="width:100%;padding:8px"><button id="copyCompare">复制链接</button><span id="copyStatus" role="status"></span></div>
+<div class="tablewrap"><table><thead><tr><th>方案</th><th>外购电 kWh</th><th>回收热 kWh</th><th>弃风弃光 kWh</th><th>外购电差额 kg CO₂</th><th>操作</th></tr></thead><tbody id="compareTable"></tbody></table></div><p class="notice" style="margin-top:12px">外购电差额按全电供热基准计算。初始电池电量的补充成本与排放未计入，比较时请核对期末 SOC。准入码仅为前端界面验证。</p></section></section>
 <section class="page" id="model" hidden><div class="heading"><div><div class="kicker">MODEL NOTES</div><h1>模型手册</h1><p class="muted">计算口径、示例参数与适用边界</p></div></div>
 <div class="stack">
 <section class="card pad model-section"><h2>研究范围</h2><p>依据《基于风光热储油气井酸化全流程负载弹性供应研究》的三阶段电热分离思路，构建灰岩场景的简化时序模型。默认时长为注液 4 h、关井 12 h、返排 8 h。网页使用假设气象与负荷曲线。</p><div class="notice">本工具仅供研究展示。模型不预测酸岩反应、井下压力或改造效果，也不控制现场设备。</div></section>
@@ -151,13 +162,35 @@ function snapshot(){let r=result.rows[hour];$('timeTag').textContent=String(hour
 let parts=[['风光直供',r.direct,'#58c8e7'],['电池放电',r.discharge,'#65aaff'],['外购电',r.grid,'#bca5f4']];
 $('snapshot').innerHTML='<div class="meter">'+parts.map(([,v,c])=>'<i style="width:'+(r.demand?100*v/r.demand:0)+'%;background:'+c+'"></i>').join('')+'</div>'+parts.map(([n,v])=>'<div class="balance-row"><span class="muted">'+n+'</span><b>'+f(v)+' kW</b></div>').join('')+'<div class="balance-row"><span class="muted">回收热 / 电池 SOC</span><b>'+f(r.recovered)+' kW / '+f(r.soc)+'%</b></div>'}
 function persist(){try{localStorage.setItem('yunhe-studio-scenarios',JSON.stringify(saved))}catch{}}
-function compare(){ $('count').textContent=saved.length+' 个方案';let max=Math.max(1,...saved.map(v=>v.tot.grid));
-$('compareBars').innerHTML=saved.length?saved.map((v,i)=>'<div style="margin:10px 0"><div class="balance-row"><b>方案 '+(i+1)+' · '+({integrated:'多能协同',renewable:'风光直供',baseline:'常规电网'}[v.a.mode])+'</b><span>'+f(v.tot.grid)+' kWh</span></div><div class="meter"><i style="width:'+100*v.tot.grid/max+'%;background:#58c8e7"></i></div></div>').join(''):'<p class="muted">暂无保存的方案。进入时序仿真后可保存当前参数。</p>';
-$('compareTable').innerHTML=saved.map((v,i)=>'<tr><td>方案 '+(i+1)+'</td><td>'+f(v.tot.grid)+'</td><td>'+f(v.tot.recovered)+'</td><td>'+f(v.tot.curtail)+'</td><td>'+f(Math.max(0,v.tot.base-v.tot.grid)*v.a.carbon)+'</td><td><button data-share-row="'+i+'">分享</button> <button data-load="'+i+'">载入</button> <button data-del="'+i+'">删除</button></td></tr>').join('');
+let selected=new Set(), compareHour=12;
+const lineColors=['#58c8e7','#f6ad61','#bca5f4','#70b4ff','#7cdb9e'];
+function compareLines(){
+let metric=$('compareMetric').value, ids=[...selected].filter(i=>saved[i]), series=ids.map(i=>({i,rows:simulate({...initial,...saved[i].a}).rows}));
+let W=640,H=265,L=48,R=18,T=18,B=34,max=metric==='soc'?100:Math.max(1,...series.flatMap(s=>s.rows.map(r=>r[metric])))*1.1;
+let x=t=>L+t/23*(W-L-R), y=v=>H-B-v/max*(H-T-B);
+let grid=Array.from({length:5},(_,i)=>{let v=max*i/4;return '<path d="M'+L+' '+y(v)+'H'+(W-R)+'" stroke="#294056"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+f(v,0)+'</text>'}).join('');
+let ticks=[0,4,8,12,16,20,23].map(t=>'<text x="'+x(t)+'" y="'+(H-10)+'" text-anchor="middle">'+t+'h</text>').join('');
+let lines=series.map((s,j)=>'<path d="'+s.rows.map((r,t)=>(t?'L':'M')+x(t).toFixed(1)+' '+y(r[metric]).toFixed(1)).join(' ')+'" stroke="'+lineColors[j]+'" stroke-width="2.7" fill="none" stroke-linejoin="round"/><circle cx="'+x(compareHour)+'" cy="'+y(s.rows[compareHour][metric])+'" r="4" fill="'+lineColors[j]+'"/>').join('');
+$('compareLines').innerHTML=series.length?'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="所选方案逐时折线图">'+grid+ticks+'<path d="M'+x(compareHour)+' '+T+'V'+(H-B)+'" stroke="#8fa8bc" stroke-dasharray="4 4"/>'+lines+'</svg>':'<p class="muted" style="padding:30px 0">请在选择方案区域勾选方案。</p>';
+$('lineLegend').innerHTML=series.map((s,j)=>'<span><i style="background:'+lineColors[j]+'"></i>方案 '+(s.i+1)+'</span>').join('');
+$('compareHourLabel').textContent=String(compareHour).padStart(2,'0')+':00';
+$('hourValues').innerHTML=series.map((s,j)=>'<div class="balance-row"><span style="color:'+lineColors[j]+'">方案 '+(s.i+1)+'</span><b>'+f(s.rows[compareHour][metric])+' '+(metric==='soc'?'%':'kW')+'</b></div>').join('');
+}
+function compare(){
+selected=new Set([...selected].filter(i=>i<saved.length));
+$('count').textContent=saved.length+' 个已保存方案';
+$('selectionCount').textContent=selected.size+' / 5';
+$('scenarioChoices').innerHTML=saved.length?saved.map((v,i)=>'<div class="stage" style="margin-top:8px"><label style="display:flex;align-items:center;gap:10px;width:100%;cursor:pointer"><input type="checkbox" data-pick="'+i+'" '+(selected.has(i)?'checked':'')+' '+(!selected.has(i)&&selected.size>=5?'disabled':'')+' style="accent-color:#58c8e7;width:18px;height:18px"><span><b>方案 '+(i+1)+'</b><p>'+({integrated:'多能协同',renewable:'风光直供',baseline:'常规电网'}[v.a.mode])+' · '+f(v.tot.grid)+' kWh</p></span></label></div>').join(''):'<p class="muted">暂无方案，请先在时序仿真中保存。</p>';
+document.querySelectorAll('[data-pick]').forEach(b=>b.onchange=()=>{let i=+b.dataset.pick;if(b.checked&&selected.size<5)selected.add(i);else selected.delete(i);compare()});
+$('compareTable').innerHTML=[...selected].map(i=>{let v=saved[i];return '<tr><td>方案 '+(i+1)+'</td><td>'+f(v.tot.grid)+'</td><td>'+f(v.tot.recovered)+'</td><td>'+f(v.tot.curtail)+'</td><td>'+f(Math.max(0,v.tot.base-v.tot.grid)*v.a.carbon)+'</td><td><button data-share-row="'+i+'">分享</button> <button data-load="'+i+'">载入</button> <button data-del="'+i+'">删除</button></td></tr>'}).join('');
 document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{a={...initial,...saved[+b.dataset.load].a};controls();update();go('sim')});
 document.querySelectorAll('[data-share-row]').forEach(b=>b.onclick=()=>{let url=new URL(location.href);url.hash=new URLSearchParams({scenario:JSON.stringify(saved[+b.dataset.shareRow].a),compare:'1'}).toString();$('compareUrl').value=url.href;$('compareShare').hidden=false;$('copyStatus').textContent=''});
-document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saved.splice(+b.dataset.del,1);persist();compare()});
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let i=+b.dataset.del;saved.splice(i,1);selected=new Set([...selected].filter(j=>j!==i).map(j=>j>i?j-1:j));persist();compare()});
+compareLines();
 }
+$('compareMetric').onchange=compareLines;
+$('compareHour').oninput=e=>{compareHour=+e.target.value;compareLines()};
+$('clearSelection').onclick=()=>{selected.clear();compare()};
 let unlocked=false, pendingImport=false;
 function showGate(){if(!$('gateDialog').open){$('gateCode').value='';$('gateError').textContent='';$('gateDialog').showModal();$('gateCode').focus()}}
 $('gateForm').onsubmit=e=>{e.preventDefault();if($('gateCode').value!=='0707'){$('gateError').textContent='准入码错误，请重试。';$('gateCode').select();return}unlocked=true;$('gateDialog').close();if(pendingImport){saved.push({a:{...a},tot:{...result.tot},endSoc:result.endSoc});persist();pendingImport=false;history.replaceState(null,'',location.pathname+location.search)}go('compare')};
