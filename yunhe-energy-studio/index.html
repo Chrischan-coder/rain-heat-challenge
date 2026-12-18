@@ -89,7 +89,7 @@ button,select{background:#172b40;color:var(--ink);border-color:var(--line)}butto
 <dialog id="gateDialog" style="background:#102235;color:#e4edf7;border:1px solid #35627d;border-radius:16px;padding:24px;width:min(360px,90vw)"><form id="gateForm"><h2>方案对比准入</h2><p class="muted" style="margin:8px 0">请输入四位准入码以进入方案对比。</p><input id="gateCode" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required aria-label="准入码" style="width:100%;padding:10px;background:#0a1726;color:white;border:1px solid #35627d;border-radius:8px"><p id="gateError" role="alert" style="color:#ffb77e;min-height:24px"></p><div class="actions"><button type="submit" class="primary">验证进入</button><button id="gateCancel" type="button">取消</button></div></form></dialog>
 <section class="page" id="compare" hidden>
 <div class="heading"><div><div class="kicker">SCENARIO COMPARISON</div><h1>方案对比</h1><p class="muted">自由选择最多五个方案，查看 24 小时功率折线</p></div><div class="actions"><button data-go="sim" class="primary">调整并保存方案</button><button id="lockCompare">退出准入</button></div></div>
-<div class="compare-grid">
+<p id="syncStatus" class="notice" role="status" style="margin-bottom:12px">共享服务尚未连接，当前仅显示本机方案。</p><div class="actions" style="margin-bottom:12px"><button id="refreshShared">刷新共享方案</button></div><div class="compare-grid">
 <section class="card pad"><div class="cardhead"><div><h2>时序折线对比</h2><p class="muted small">每条折线对应一个选中的方案</p></div></div>
 <label class="muted small" for="compareMetric">对比指标</label><select id="compareMetric"><option value="grid">外购电功率 · kW</option><option value="electric">电负荷 · kW</option><option value="heat">热需求 · kW</option><option value="recovered">回收热功率 · kW</option><option value="renew">风光出力 · kW</option><option value="soc">电池 SOC · %</option></select>
 <div id="compareLines" class="chart" style="margin-top:12px"></div><div id="lineLegend" class="legend"></div>
@@ -185,18 +185,22 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.onchange=()=>{let i=+b.dat
 $('compareTable').innerHTML=[...selected].map(i=>{let v=saved[i];return '<tr><td>方案 '+(i+1)+'</td><td>'+f(v.tot.grid)+'</td><td>'+f(v.tot.recovered)+'</td><td>'+f(v.tot.curtail)+'</td><td>'+f(Math.max(0,v.tot.base-v.tot.grid)*v.a.carbon)+'</td><td><button data-share-row="'+i+'">分享</button> <button data-load="'+i+'">载入</button> <button data-del="'+i+'">删除</button></td></tr>'}).join('');
 document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{a={...initial,...saved[+b.dataset.load].a};controls();update();go('sim')});
 document.querySelectorAll('[data-share-row]').forEach(b=>b.onclick=()=>{let url=new URL(location.href);url.hash=new URLSearchParams({scenario:JSON.stringify(saved[+b.dataset.shareRow].a),compare:'1'}).toString();$('compareUrl').value=url.href;$('compareShare').hidden=false;$('copyStatus').textContent=''});
-document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let i=+b.dataset.del;saved.splice(i,1);selected=new Set([...selected].filter(j=>j!==i).map(j=>j>i?j-1:j));persist();compare()});
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{let i=+b.dataset.del;if(SHARED_API){if(!confirm('删除此共享方案？'))return;try{await api('/scenarios?id='+encodeURIComponent(saved[i].id),'DELETE');await refreshShared()}catch(e){alert(e.message)}return}saved.splice(i,1);selected=new Set([...selected].filter(j=>j!==i).map(j=>j>i?j-1:j));persist();compare()});
 compareLines();
 }
 $('compareMetric').onchange=compareLines;
 $('compareHour').oninput=e=>{compareHour=+e.target.value;compareLines()};
+$('refreshShared').onclick=()=>{if(SHARED_API)refreshShared();else $('syncStatus').textContent='共享服务尚未配置，当前仅显示本机方案。'};
 $('clearSelection').onclick=()=>{selected.clear();compare()};
-let unlocked=false, pendingImport=false;
+const SHARED_API = ""; // Set to the deployed Worker HTTPS URL after configuring backend.
+let pendingPublish=false, unlocked=false, pendingImport=false, accessCode="", remoteRows=[], sharedIds=[];
+async function api(path, method="GET", body){if(!SHARED_API)throw Error("共享服务尚未配置");let res=await fetch(SHARED_API.replace(/\/$/,"")+path,{method,headers:{"Content-Type":"application/json","X-Access-Code":accessCode},...(body?{body:JSON.stringify(body)}:{})});if(!res.ok)throw Error("共享服务请求失败 ("+res.status+")");return res.json()}
+async function refreshShared(){if(!SHARED_API||!unlocked)return;try{let data=await api("/scenarios");remoteRows=data.scenarios.map(v=>{let r=simulate({...initial,...v.a});return {a:v.a,tot:r.tot,endSoc:r.endSoc,id:v.id}});saved=[...remoteRows];selected.clear();compare();$("syncStatus").textContent="已连接共享服务 · "+new Date().toLocaleTimeString()}catch(e){$("syncStatus").textContent=e.message+"，请重试。"}}
 function showGate(){if(!$('gateDialog').open){$('gateCode').value='';$('gateError').textContent='';$('gateDialog').showModal();$('gateCode').focus()}}
-$('gateForm').onsubmit=e=>{e.preventDefault();if($('gateCode').value!=='0707'){$('gateError').textContent='准入码错误，请重试。';$('gateCode').select();return}unlocked=true;$('gateDialog').close();if(pendingImport){saved.push({a:{...a},tot:{...result.tot},endSoc:result.endSoc});persist();pendingImport=false;history.replaceState(null,'',location.pathname+location.search)}go('compare')};
+$('gateForm').onsubmit=e=>{e.preventDefault();if($('gateCode').value!=='0707'){$('gateError').textContent='准入码错误，请重试。';$('gateCode').select();return}accessCode=$('gateCode').value;unlocked=true;$('gateDialog').close();if(pendingImport){if(!SHARED_API){saved.push({a:{...a},tot:{...result.tot},endSoc:result.endSoc});persist()}else{api('/scenarios','POST',{a}).then(()=>refreshShared()).catch(e=>alert(e.message))}pendingImport=false;history.replaceState(null,'',location.pathname+location.search)}go('compare');refreshShared();if(pendingPublish){pendingPublish=false;$('save').click()}};
 $('gateCancel').onclick=()=>{$('gateDialog').close();pendingImport=false};
-$('lockCompare').onclick=()=>{unlocked=false;$('compareShare').hidden=true;go('overview')};
-function go(page){if(page==='compare'&&!unlocked){showGate();return}document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==page);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent={overview:'系统总览',sim:'时序仿真',compare:'方案对比',model:'模型手册'}[page];if(page==='compare')compare();window.scrollTo(0,0)}
+$('lockCompare').onclick=()=>{unlocked=false;accessCode='';remoteRows=[];$('compareShare').hidden=true;go('overview')};
+function go(page){if(page==='compare'&&!unlocked){showGate();return}document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==page);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent={overview:'系统总览',sim:'时序仿真',compare:'方案对比',model:'模型手册'}[page];if(page==='compare'){compare();if(SHARED_API)refreshShared()}window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('mode').onchange=e=>{a.mode=e.target.value;update()};$('reset').onclick=()=>{a={...initial};controls();update();$('shareBox').hidden=true};
 function loadShared(){
@@ -214,12 +218,13 @@ $('closeShare').onclick=()=>{$('shareBox').hidden=true};
 window.addEventListener('hashchange',()=>openShared());
 $('hour').oninput=e=>{hour=+e.target.value;snapshot()};
 document.querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>{chartType=b.dataset.chart;document.querySelectorAll('[data-chart]').forEach(x=>x.classList.toggle('active',x===b));update()});
-$('save').onclick=()=>{saved.push({a:{...a},tot:{...result.tot},endSoc:result.endSoc});persist();go('compare')};
+$('save').onclick=async()=>{if(SHARED_API){if(!unlocked){pendingPublish=true;showGate();return}try{await api('/scenarios','POST',{a});await refreshShared();go('compare')}catch(e){alert(e.message)}}else{saved.push({a:{...a},tot:{...result.tot},endSoc:result.endSoc});persist();go('compare')}};
 $('csv').onclick=()=>{let keys=['t','stage','electric','heat','wind','pv','recovered','direct','discharge','charge','grid','curtail','soc'];let labels=['小时','阶段','电负荷_kW','热需求_kW','风电_kW','光伏_kW','回收热_kW','直供_kW','放电_kW','充电_kW','外购电_kW','弃电_kW','SOC_%'];let csv='\ufeff'+[labels.join(','),...result.rows.map(r=>keys.map(k=>k==='stage'?['高压注液','关井反应','返排助排'][r[k]]:Number(r[k].toFixed(3))).join(','))].join('\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let el=document.createElement('a');el.href=url;el.download='云合_时序仿真.csv';el.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('copyCompare').onclick=async()=>{try{await navigator.clipboard.writeText($('compareUrl').value);$('copyStatus').textContent='已复制。'}catch{$('compareUrl').select();$('copyStatus').textContent='请手动复制。'}};
 function openShared(){let shared=loadShared();if(!shared)return;controls();update();if(new URLSearchParams(location.hash.slice(1)).get('compare')==='1'){pendingImport=true;go('compare')}else go('sim')}
 window.removeEventListener('hashchange',()=>{}); 
 controls();update();compare();openShared();
+setInterval(()=>{if(SHARED_API&&unlocked&&!$('compare').hidden)refreshShared()},30000);
 </script>
 </body>
 </html>
