@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>云合 · 多能协同实验室</title>
+<title>油气酸化弹性功能风光热储调度平台</title>
 <style>
 :root{--bg:#f1f4f1;--paper:#fff;--ink:#16342f;--muted:#61756e;--line:#dce5df;--green:#087c65;--dark:#103b34;--lime:#c6f179;--blue:#3984bc;--heat:#d47a36;--violet:#7864a8;--shadow:0 8px 28px #1d46300b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 14px}button:hover,button:focus-visible{border-color:var(--green)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}.rail{background:var(--dark);color:#d8ece4;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:2}.brand{display:flex;gap:11px;align-items:center;padding:0 6px 28px}.mark{width:40px;height:40px;background:var(--lime);color:var(--dark);border-radius:13px;display:grid;place-items:center}.brand b{font-size:23px;letter-spacing:2px;color:white}.micro{font-size:10px;letter-spacing:1.8px;font-weight:700}.brand .micro{color:#a6cbb9}.rail-label{color:#9cbeb1;padding:9px 10px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;text-align:left;color:#c1d9ce;background:transparent;border:1px solid transparent;padding:11px}.nav button.active{background:#23584a;color:#e5ffb7;border-color:#37725e}.nav svg,.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.railfoot{margin-top:auto;border-top:1px solid #356056;padding:16px 8px;color:#a6cbb9;font-size:12px}.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#82e1a7;margin-right:6px}
@@ -20,7 +20,7 @@
 </defs></svg>
 <div class="shell">
 <aside class="rail">
-<div class="brand"><div class="mark"><svg viewBox="0 0 40 40" width="33" height="33" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 24q8-14 16-4t16-7M4 30q8-14 16-4t16-7M4 18q8-14 16-4t16-7"/></svg></div><div><b>云合</b><div class="micro">ENERGY LAB</div></div></div>
+<div class="brand"><div class="mark"><svg viewBox="0 0 40 40" width="33" height="33" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 24q8-14 16-4t16-7M4 30q8-14 16-4t16-7M4 18q8-14 16-4t16-7"/></svg></div><div><b style="font-size:16px;letter-spacing:0;line-height:1.4">油气酸化弹性功能风光热储调度平台</b><div class="micro">ENERGY DISPATCH</div></div></div>
 <div class="rail-label micro">工作空间</div>
 <nav class="nav" aria-label="主导航">
 <button class="active" data-page="overview"><svg class="ico"><use href="#i-over"/></svg>系统总览</button>
@@ -31,10 +31,10 @@
 <div class="railfoot"><span class="live"></span>本地计算引擎<br>论文展示版 · v1.0</div>
 </aside>
 <div class="workspace">
-<div class="top"><div class="crumb"><span class="mobilebrand">云合 / </span>多能协同实验室 / <b id="crumb">系统总览</b></div><span class="tag"><span class="live"></span>仿真就绪</span></div>
+<div class="top"><div class="crumb">油气酸化弹性功能风光热储调度平台 / <b id="crumb">系统总览</b></div><span class="tag"><span class="live"></span>仿真就绪</span></div>
 <main class="main">
 <section class="page" id="overview">
-<div class="heading"><div><div class="kicker">RESEARCH WORKSPACE</div><h1>风光热储协同供能</h1><p class="muted">面向灰岩酸化全流程的能源研究与可视化</p></div></div>
+<div class="heading"><div><div class="kicker">RESEARCH WORKSPACE</div><h1>油气酸化弹性功能风光热储调度平台</h1><p class="muted">面向灰岩酸化全流程的能源研究与可视化</p></div></div>
 <div class="hero">
 <div class="hero-copy"><div class="kicker">SYSTEM ATLAS</div><h2>地上供能<br>地下热流</h2><p>连接风电、光伏、储能与余热回收，观察三阶段能源需求的变化。</p><button class="primary" data-go="sim">进入时序仿真 →</button></div>
 <svg class="scene" viewBox="0 0 670 355" role="img" aria-label="风机、光伏、储能站和灰岩井筒的概念剖面">
@@ -87,7 +87,7 @@
 <section class="card pad model-section"><h2>数据与限制</h2><p class="muted">负荷、气象、设备容量与电网排放因子为可调整示例。每步按 1 小时积分，未建模启动瞬态、管路热损、储热动态、换热温差约束及设备故障。实际工程需使用实测数据校准，并核实换热温度条件与安全边界。</p></section>
 <section class="card pad model-section"><h2>公开使用与分享</h2><p class="muted">任何人均可访问网页并独立计算。分享场景会把当前参数写入链接，接收者打开后可继续修改。保存方案仅保存在各自浏览器中，本站不提供账户或实时共享数据库。</p><p class="small"><a href="https://github.com/Chrischan-coder/rain-heat-challenge/tree/main/yunhe-energy-studio">查看源代码与许可</a></p></section>
 </div></section>
-<footer class="foot">云合 · 多能协同实验室　/　研究展示工具　·　所有计算在浏览器本地完成</footer>
+<footer class="foot">油气酸化弹性功能风光热储调度平台　/　研究展示工具　·　所有计算在浏览器本地完成</footer>
 </main></div></div>
 <script>
 const $=id=>document.getElementById(id), f=(n,d=1)=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:d});
