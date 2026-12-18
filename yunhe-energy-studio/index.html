@@ -69,7 +69,8 @@
 <section class="card pad"><div class="cardhead"><h2>研究阶段</h2></div><div class="stage-list"><div class="stage"><span class="num">01</span><div><b>高压注液</b><p>泵组电负荷与供电匹配</p></div></div><div class="stage"><span class="num">02</span><div><b>关井反应</b><p>温度管理与补热需求</p></div></div><div class="stage"><span class="num">03</span><div><b>返排助排</b><p>动力用电与显热回收</p></div></div></div></section></div>
 </section>
 <section class="page" id="sim" hidden>
-<div class="heading"><div><div class="kicker">TIME-SERIES SIMULATION</div><h1>时序仿真</h1><p class="muted">调整场景假设，实时观察电热供需与电池状态</p></div><div class="actions"><button id="reset">恢复默认</button><button class="primary" id="save">保存方案</button></div></div>
+<div class="heading"><div><div class="kicker">TIME-SERIES SIMULATION</div><h1>时序仿真</h1><p class="muted">调整场景假设，实时观察电热供需与电池状态</p></div><div class="actions"><button id="reset">恢复默认</button><button id="share">分享场景</button><button class="primary" id="save">保存方案</button></div></div>
+<div id="shareBox" class="notice" hidden style="margin-bottom:14px"><label for="shareUrl">复制链接，其他访问者可载入此场景</label><div class="actions" style="margin-top:7px"><input id="shareUrl" readonly style="flex:1;min-width:120px;padding:8px;border:1px solid var(--line);border-radius:8px"><button id="copyShare">复制</button><button id="closeShare">关闭</button></div><span id="shareStatus" role="status"></span></div>
 <div class="controls-layout"><aside class="card pad control-panel"><div class="cardhead"><h2>场景参数</h2></div><div class="group"><h3>调度方式</h3><select id="mode"><option value="integrated">多能协同</option><option value="renewable">风光直接供能</option><option value="baseline">常规电网供能</option></select></div><div id="controls"></div></aside>
 <div class="stack"><div class="metrics" id="simMetrics" style="margin:0"></div>
 <section class="card pad"><div class="cardhead"><div><h2>供需时序曲线</h2><p class="muted small">选择变量查看逐时结果</p></div></div><div class="tabs" id="chartTabs"><button class="active" data-chart="power">电热功率</button><button data-chart="balance">电力分配</button><button data-chart="soc">电池 SOC</button></div><div class="chart" id="simChart"></div><div class="legend" id="simLegend"></div></section>
@@ -84,6 +85,7 @@
 <section class="card pad model-section"><h2>电力与热量</h2><div class="formula">泵组电功率 P = 16.67 × Δp × Q / η　[kW]</div><p class="muted">压差单位 MPa，流量单位 m³/min，η 为综合效率。注液曲线采用归一化时段系数表达负荷变化。</p><div class="formula">返排可用热功率 = ρ × q × cₚ × ΔT / 3600　[kW]</div><p class="muted">ρ = 1000 kg/m³，q 单位 m³/h，cₚ = 4 kJ/(kg·K)。回收热取可用热 × 0.85、设备容量及当期热需求的最小值。缺热用效率 0.95 的电加热补足。</p></section>
 <section class="card pad model-section"><h2>风光与储能</h2><div class="formula">SOC 下一时刻 = SOC + (充电功率 × η − 放电功率 / η) × Δt / 容量</div><p class="muted">风机额定 200 kW，切入、额定、切出风速分别为 3、12、25 m/s。光伏面积 1000 m²，效率 20%，温度系数 −0.004/°C。风光优先供负荷，多余电量在 PCS 和 SOC 限制内充电，缺额优先放电，剩余由电网供给。SOC 限制为 20%–90%。</p></section>
 <section class="card pad model-section"><h2>数据与限制</h2><p class="muted">负荷、气象、设备容量与电网排放因子为可调整示例。每步按 1 小时积分，未建模启动瞬态、管路热损、储热动态、换热温差约束及设备故障。实际工程需使用实测数据校准，并核实换热温度条件与安全边界。</p></section>
+<section class="card pad model-section"><h2>公开使用与分享</h2><p class="muted">任何人均可访问网页并独立计算。分享场景会把当前参数写入链接，接收者打开后可继续修改。保存方案仅保存在各自浏览器中，本站不提供账户或实时共享数据库。</p><p class="small"><a href="https://github.com/Chrischan-coder/rain-heat-challenge/tree/main/yunhe-energy-studio">查看源代码与许可</a></p></section>
 </div></section>
 <footer class="foot">云合 · 多能协同实验室　/　研究展示工具　·　所有计算在浏览器本地完成</footer>
 </main></div></div>
@@ -148,12 +150,25 @@ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saved.splice(+
 }
 function go(page){document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==page);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent={overview:'系统总览',sim:'时序仿真',compare:'方案对比',model:'模型手册'}[page];if(page==='compare')compare();window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('mode').onchange=e=>{a.mode=e.target.value;update()};$('reset').onclick=()=>{a={...initial};controls();update()};
+$('mode').onchange=e=>{a.mode=e.target.value;update()};$('reset').onclick=()=>{a={...initial};controls();update();$('shareBox').hidden=true};
+function loadShared(){
+try{
+let raw=new URLSearchParams(location.hash.slice(1)).get('scenario');if(!raw)return false;
+let obj=JSON.parse(raw);if(!obj||typeof obj!=='object'||Array.isArray(obj))return false;
+let next={...initial};
+fields.forEach(([,fs])=>fs.forEach(([k,n,u,min,max,step])=>{let v=obj[k];if(typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max)next[k]=+(min+Math.round((v-min)/step)*step).toFixed(4)}));
+if(['integrated','renewable','baseline'].includes(obj.mode))next.mode=obj.mode;
+a=next;return true;
+}catch{return false}}
+$('share').onclick=()=>{let url=new URL(location.href);url.hash=new URLSearchParams({scenario:JSON.stringify(a)}).toString();$('shareUrl').value=url.href;$('shareBox').hidden=false;$('shareStatus').textContent='链接包含当前参数，可公开转发。'};
+$('copyShare').onclick=async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);$('shareStatus').textContent='已复制链接。'}catch{$('shareUrl').select();$('shareStatus').textContent='请手动复制选中的链接。'}};
+$('closeShare').onclick=()=>{$('shareBox').hidden=true};
+window.addEventListener('hashchange',()=>{if(loadShared()){controls();update();go('sim')}});
 $('hour').oninput=e=>{hour=+e.target.value;snapshot()};
 document.querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>{chartType=b.dataset.chart;document.querySelectorAll('[data-chart]').forEach(x=>x.classList.toggle('active',x===b));update()});
 $('save').onclick=()=>{saved.push({a:{...a},tot:{...result.tot},endSoc:result.endSoc});persist();go('compare')};
 $('csv').onclick=()=>{let keys=['t','stage','electric','heat','wind','pv','recovered','direct','discharge','charge','grid','curtail','soc'];let labels=['小时','阶段','电负荷_kW','热需求_kW','风电_kW','光伏_kW','回收热_kW','直供_kW','放电_kW','充电_kW','外购电_kW','弃电_kW','SOC_%'];let csv='\ufeff'+[labels.join(','),...result.rows.map(r=>keys.map(k=>k==='stage'?['高压注液','关井反应','返排助排'][r[k]]:Number(r[k].toFixed(3))).join(','))].join('\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let el=document.createElement('a');el.href=url;el.download='云合_时序仿真.csv';el.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-controls();update();compare();
+let shared=loadShared();controls();update();compare();if(shared)go('sim');
 </script>
 </body>
 </html>
