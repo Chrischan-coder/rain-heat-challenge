@@ -192,7 +192,7 @@ $('compareMetric').onchange=compareLines;
 $('compareHour').oninput=e=>{compareHour=+e.target.value;compareLines()};
 $('refreshShared').onclick=()=>{if(SHARED_API)refreshShared();else $('syncStatus').textContent='共享服务尚未配置，当前仅显示本机方案。'};
 $('clearSelection').onclick=()=>{selected.clear();compare()};
-const SHARED_API = ""; // Set to the deployed Worker HTTPS URL after configuring backend.
+const SHARED_API = "https://yunhe-shared-scenarios.2320900635.workers.dev";
 let pendingPublish=false, unlocked=false, pendingImport=false, accessCode="", remoteRows=[], sharedIds=[];
 async function api(path, method="GET", body){if(!SHARED_API)throw Error("共享服务尚未配置");let res=await fetch(SHARED_API.replace(/\/$/,"")+path,{method,headers:{"Content-Type":"application/json","X-Access-Code":accessCode},...(body?{body:JSON.stringify(body)}:{})});if(!res.ok)throw Error("共享服务请求失败 ("+res.status+")");return res.json()}
 async function refreshShared(){if(!SHARED_API||!unlocked)return;try{let data=await api("/scenarios");let picked=new Set([...selected].map(i=>saved[i]?.id).filter(Boolean));remoteRows=data.scenarios.map(v=>{let r=simulate({...initial,...v.a});return {a:v.a,tot:r.tot,endSoc:r.endSoc,id:v.id}});saved=[...remoteRows];selected=new Set(saved.map((v,i)=>picked.has(v.id)?i:-1).filter(i=>i>=0));compare();$("syncStatus").textContent="已连接共享服务 · "+new Date().toLocaleTimeString()}catch(e){$("syncStatus").textContent=e.message+"，请重试。"}}
