@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云合 · 多能协同实验室</title>
+<style>
+:root{--bg:#f1f4f1;--paper:#fff;--ink:#16342f;--muted:#61756e;--line:#dce5df;--green:#087c65;--dark:#103b34;--lime:#c6f179;--blue:#3984bc;--heat:#d47a36;--violet:#7864a8;--shadow:0 8px 28px #1d46300b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 14px}button:hover,button:focus-visible{border-color:var(--green)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}.rail{background:var(--dark);color:#d8ece4;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:2}.brand{display:flex;gap:11px;align-items:center;padding:0 6px 28px}.mark{width:40px;height:40px;background:var(--lime);color:var(--dark);border-radius:13px;display:grid;place-items:center}.brand b{font-size:23px;letter-spacing:2px;color:white}.micro{font-size:10px;letter-spacing:1.8px;font-weight:700}.brand .micro{color:#a6cbb9}.rail-label{color:#9cbeb1;padding:9px 10px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;text-align:left;color:#c1d9ce;background:transparent;border:1px solid transparent;padding:11px}.nav button.active{background:#23584a;color:#e5ffb7;border-color:#37725e}.nav svg,.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.railfoot{margin-top:auto;border-top:1px solid #356056;padding:16px 8px;color:#a6cbb9;font-size:12px}.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#82e1a7;margin-right:6px}
+.workspace{min-width:0}.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);background:#f9fbf8;gap:10px}.crumb{font-size:13px;color:var(--muted)}.tag{background:#e5f3e9;border:1px solid #cbe5d4;color:#17694c;border-radius:20px;padding:4px 10px;font-size:12px;white-space:nowrap}.main{max-width:1500px;margin:auto;padding:26px 30px 42px}.page[hidden]{display:none}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px}.kicker{color:var(--green);font-size:11px;font-weight:750;letter-spacing:2px}h1{font-size:clamp(27px,3.1vw,43px);line-height:1.2;letter-spacing:-1.5px;margin:5px 0 6px}h2{font-size:19px;margin:0;letter-spacing:-.4px}h3{font-size:15px;margin:0}p{margin:0}.muted{color:var(--muted)}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#06654f}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0}.pad{padding:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.hero{overflow:hidden;position:relative;background:#123e36;color:white;border-radius:20px;min-height:310px;display:grid;grid-template-columns: minmax(225px,.8fr) minmax(0,1.6fr);box-shadow:var(--shadow)}.hero-copy{padding:27px 0 25px 25px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:start;justify-content:center}.hero .kicker{color:#c6f179}.hero h2{font-size:clamp(23px,2.5vw,37px);line-height:1.22;margin:10px 0}.hero p{color:#c5ded1;font-size:13px}.hero .primary{background:var(--lime);color:#183c28;border:0;margin-top:16px;font-weight:700}.scene{width:100%;height:100%;min-height:310px;display:block;align-self:stretch}.scene text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}.scene .pulse{stroke-dasharray:5 7;animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.metric{padding:15px 16px}.metric .label{color:var(--muted);font-size:12px}.metric strong{font-size:clamp(23px,2.6vw,36px);letter-spacing:-1px;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--green)}.metric .unit{font-size:11px;color:var(--muted)}.metric:nth-child(2) strong{color:var(--blue)}.metric:nth-child(3) strong{color:var(--heat)}.metric:nth-child(4) strong{color:var(--violet)}.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:14px;margin-top:14px}.stack{display:grid;gap:14px}.stage-list{display:grid;gap:9px}.stage{display:flex;align-items:center;gap:12px;background:#f4f7f3;border:1px solid var(--line);padding:12px;border-radius:11px}.stage .num{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d9eddf;color:var(--green);font-weight:700;flex-shrink:0}.stage p{font-size:12px;color:var(--muted)}.stage b{font-size:14px}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.chart svg{width:100%;display:block}.chart text{fill:var(--muted);font-size:11px}.controls-layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:15px;align-items:start}.control-panel{position:sticky;top:12px}.group{border-top:1px solid var(--line);padding:13px 0}.group:first-child{border:0}.field{margin:12px 0}.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.field output{color:var(--green);font-weight:700;white-space:nowrap}input[type=range]{width:100%;accent-color:var(--green);margin:8px 0 0}select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);margin-top:6px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button.active{background:#e1f1e5;border-color:#81b69a;color:#075b46}.notice{border-left:3px solid #c48a43;background:#fff5e5;color:#735025;border-radius:5px;padding:11px 13px;font-size:12px}.balance-row{display:flex;justify-content:space-between;gap:10px;margin:7px 0;font-size:13px}.meter{height:9px;background:#e5ece6;border-radius:20px;overflow:hidden;display:flex}.meter i{height:100%}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{padding:11px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.formula{background:#f1f6ef;border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0;font-family:Consolas,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}.model-section{margin-bottom:12px}.model-section p{margin:7px 0}.foot{color:var(--muted);font-size:11px;margin-top:18px}.mobilebrand{display:none}
+@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}.rail{padding:19px 10px}.main{padding:22px 20px}.top{padding:0 20px}.hero{grid-template-columns: .85fr 1.4fr}.controls-layout{grid-template-columns:240px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.rail{position:static;height:auto;padding:10px 12px;display:block}.brand,.rail-label,.railfoot{display:none}.nav{display:flex;gap:4px;overflow:auto}.nav button{white-space:nowrap;padding:8px;font-size:12px;gap:5px}.nav svg{width:16px;height:16px}.mobilebrand{display:inline;font-weight:700;color:var(--green)}.top{height:45px}.grid2,.controls-layout{grid-template-columns:1fr}.control-panel{position:static}.hero{grid-template-columns:1fr 1.3fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:570px){.main{padding:15px 10px}.top{padding:0 10px}.hero{display:block}.hero-copy{padding:19px 18px 0}.scene{min-height:0;height:auto}.heading{display:block}.heading .actions{margin-top:10px}.pad{padding:13px}.metric{padding:11px}.nav svg{display:none}.crumb{font-size:11px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-over" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-9 3 3M3 21h18"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 20V11h4v9M10 20V5h4v15M16 20V8h4v12"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></symbol>
+</defs></svg>
+<div class="shell">
+<aside class="rail">
+<div class="brand"><div class="mark"><svg viewBox="0 0 40 40" width="33" height="33" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 24q8-14 16-4t16-7M4 30q8-14 16-4t16-7M4 18q8-14 16-4t16-7"/></svg></div><div><b>云合</b><div class="micro">ENERGY LAB</div></div></div>
+<div class="rail-label micro">工作空间</div>
+<nav class="nav" aria-label="主导航">
+<button class="active" data-page="overview"><svg class="ico"><use href="#i-over"/></svg>系统总览</button>
+<button data-page="sim"><svg class="ico"><use href="#i-sim"/></svg>时序仿真</button>
+<button data-page="compare"><svg class="ico"><use href="#i-compare"/></svg>方案对比</button>
+<button data-page="model"><svg class="ico"><use href="#i-book"/></svg>模型手册</button>
+</nav>
+<div class="railfoot"><span class="live"></span>本地计算引擎<br>论文展示版 · v1.0</div>
+</aside>
+<div class="workspace">
+<div class="top"><div class="crumb"><span class="mobilebrand">云合 / </span>多能协同实验室 / <b id="crumb">系统总览</b></div><span class="tag"><span class="live"></span>仿真就绪</span></div>
+<main class="main">
+<section class="page" id="overview">
+<div class="heading"><div><div class="kicker">RESEARCH WORKSPACE</div><h1>风光热储协同供能</h1><p class="muted">面向灰岩酸化全流程的能源研究与可视化</p></div></div>
+<div class="hero">
+<div class="hero-copy"><div class="kicker">SYSTEM ATLAS</div><h2>地上供能<br>地下热流</h2><p>连接风电、光伏、储能与余热回收，观察三阶段能源需求的变化。</p><button class="primary" data-go="sim">进入时序仿真 →</button></div>
+<svg class="scene" viewBox="0 0 670 355" role="img" aria-label="风机、光伏、储能站和灰岩井筒的概念剖面">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#215b53"/><stop offset="1" stop-color="#84b8a0"/></linearGradient>
+<linearGradient id="rock" x2="0" y2="1"><stop stop-color="#526b56"/><stop offset="1" stop-color="#1d4036"/></linearGradient>
+<linearGradient id="hot" x2="0" y2="1"><stop stop-color="#f8c869"/><stop offset="1" stop-color="#d66838"/></linearGradient>
+<pattern id="strata" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0 10L16 7 28 10" fill="none" stroke="#a2b49a" stroke-opacity=".22"/></pattern>
+<pattern id="cells" width="17" height="11" patternUnits="userSpaceOnUse"><path d="M0 0H17V11H0Z" fill="#285572" stroke="#89b8bd" stroke-width=".8"/></pattern>
+</defs>
+<path d="M0 0H670V187H0Z" fill="url(#sky)"/>
+<circle cx="535" cy="45" r="22" fill="#e4efad"/><circle cx="535" cy="45" r="33" fill="none" stroke="#d9eaa7" stroke-opacity=".3"/>
+<path d="M0 141L70 96 123 117 206 68 289 119 367 81 463 135 555 96 670 127V187H0Z" fill="#528575"/>
+<path d="M0 154L86 127 155 142 254 108 334 148 420 116 513 145 595 119 670 145V190H0Z" fill="#39715e"/>
+<path d="M0 173L95 154 187 168 281 145 374 163 489 146 586 164 670 150V199H0Z" fill="#779b67"/>
+<path d="M0 188L100 177 210 187 322 175 437 186 547 174 670 183V355H0Z" fill="url(#rock)"/>
+<path d="M0 188L100 177 210 187 322 175 437 186 547 174 670 183V355H0Z" fill="url(#strata)"/>
+<path d="M0 229Q110 203 232 224T467 224T670 215M0 270Q112 244 230 267T465 262T670 254M0 318Q122 285 246 308T474 309T670 297" fill="none" stroke="#93a58a" stroke-width="3" opacity=".45"/>
+<g fill="#e0eee4" stroke="#d1e4d6" stroke-width="2">
+<path d="M100 159L105 79 109 159Z"/><circle cx="107" cy="78" r="4"/><path d="M107 78L103 45 108 71 110 78 136 94 111 83 106 80 82 98 101 80Z"/>
+<path d="M162 155L166 101 169 155Z"/><circle cx="167" cy="100" r="3"/><path d="M167 100L163 77 169 97 187 112 169 104 149 112 164 100Z"/>
+</g>
+<g transform="translate(205 145) skewX(-28)"><rect width="103" height="27" fill="url(#cells)" stroke="#a6c9be" stroke-width="2"/><path d="M0 30H103" stroke="#dae5d2" stroke-width="2"/></g>
+<g transform="translate(335 139)"><path d="M0 8L17 0 70 0 53 8Z" fill="#91baa4"/><path d="M53 8L70 0V28L53 36Z" fill="#426f61"/><rect y="8" width="53" height="28" rx="3" fill="#709d86"/><path d="M24 13l-7 12h8l-4 8 15-15h-9l4-5Z" fill="#ddf49d"/></g>
+<path d="M409 171H474V185H494V314" stroke="#d9e6d3" stroke-width="10" fill="none"/><path d="M409 171H474V185H494V314" stroke="#426b5d" stroke-width="5" fill="none"/>
+<path d="M494 250V315H573" stroke="url(#hot)" stroke-width="5" fill="none" class="pulse"/>
+<path d="M495 315Q460 302 420 318T346 314M495 315Q531 300 580 316T660 311M495 315l-18 22m55-29 26-17" stroke="#e9a657" stroke-width="3" fill="none" opacity=".9"/>
+<g font-size="12" fill="#f0f8e9"><g><rect x="40" y="17" width="69" height="24" rx="12" fill="#1a4d43"/><text x="74" y="33" text-anchor="middle">风力发电</text></g><g><rect x="207" y="108" width="69" height="24" rx="12" fill="#1a4d43"/><text x="241" y="124" text-anchor="middle">光伏阵列</text></g><g><rect x="331" y="105" width="72" height="24" rx="12" fill="#1a4d43"/><text x="367" y="121" text-anchor="middle">储能站</text></g><g><rect x="510" y="205" width="68" height="24" rx="12" fill="#24483c"/><text x="544" y="221" text-anchor="middle">井筒</text></g><g><rect x="229" y="278" width="83" height="25" rx="12" fill="#24483c"/><text x="270" y="295" text-anchor="middle">灰岩储层</text></g></g>
+</svg></div>
+<div class="metrics" id="overviewMetrics"></div>
+<div class="grid2"><section class="card pad"><div class="cardhead"><div><h2>全流程供需概览</h2><p class="muted small">当前场景 · 24 小时示例</p></div><button data-go="sim">查看曲线</button></div><div class="chart" id="overviewChart"></div><div class="legend"><span><i style="background:var(--blue)"></i>电负荷</span><span><i style="background:var(--heat)"></i>热负荷</span><span><i style="background:var(--green)"></i>风光出力</span></div></section>
+<section class="card pad"><div class="cardhead"><h2>研究阶段</h2></div><div class="stage-list"><div class="stage"><span class="num">01</span><div><b>高压注液</b><p>泵组电负荷与供电匹配</p></div></div><div class="stage"><span class="num">02</span><div><b>关井反应</b><p>温度管理与补热需求</p></div></div><div class="stage"><span class="num">03</span><div><b>返排助排</b><p>动力用电与显热回收</p></div></div></div></section></div>
+</section>
+<section class="page" id="sim" hidden>
+<div class="heading"><div><div class="kicker">TIME-SERIES SIMULATION</div><h1>时序仿真</h1><p class="muted">调整场景假设，实时观察电热供需与电池状态</p></div><div class="actions"><button id="reset">恢复默认</button><button class="primary" id="save">保存方案</button></div></div>
+<div class="controls-layout"><aside class="card pad control-panel"><div class="cardhead"><h2>场景参数</h2></div><div class="group"><h3>调度方式</h3><select id="mode"><option value="integrated">多能协同</option><option value="renewable">风光直接供能</option><option value="baseline">常规电网供能</option></select></div><div id="controls"></div></aside>
+<div class="stack"><div class="metrics" id="simMetrics" style="margin:0"></div>
+<section class="card pad"><div class="cardhead"><div><h2>供需时序曲线</h2><p class="muted small">选择变量查看逐时结果</p></div></div><div class="tabs" id="chartTabs"><button class="active" data-chart="power">电热功率</button><button data-chart="balance">电力分配</button><button data-chart="soc">电池 SOC</button></div><div class="chart" id="simChart"></div><div class="legend" id="simLegend"></div></section>
+<section class="card pad"><div class="cardhead"><h2>时段快照</h2><span class="tag" id="timeTag"></span></div><input id="hour" aria-label="选择仿真时刻" type="range" min="0" max="23" value="2"><div class="balance-row"><b id="stageTag"></b><span class="muted">每步 1 h</span></div><div id="snapshot"></div></section>
+<section class="card pad"><div class="cardhead"><h2>阶段能量汇总</h2><button id="csv">导出 CSV</button></div><div class="tablewrap"><table><thead><tr><th>阶段</th><th>电负荷 kWh</th><th>热需求 kWh</th><th>外购电 kWh</th><th>回收热 kWh</th></tr></thead><tbody id="stageTable"></tbody></table></div></section>
+</div></div></section>
+<section class="page" id="compare" hidden><div class="heading"><div><div class="kicker">SCENARIO COMPARISON</div><h1>方案对比</h1><p class="muted">比较已保存场景的外购电量与热回收量</p></div><div class="actions"><button data-go="sim" class="primary">调整并保存方案</button></div></div>
+<section class="card pad"><div class="cardhead"><h2>保存的方案</h2><span class="muted small" id="count"></span></div><div id="compareBars"></div><div class="tablewrap"><table><thead><tr><th>方案</th><th>外购电 kWh</th><th>回收热 kWh</th><th>弃风弃光 kWh</th><th>外购电差额 kg CO₂</th><th>操作</th></tr></thead><tbody id="compareTable"></tbody></table></div><p class="notice" style="margin-top:12px">外购电差额按同一负荷下全电供热基准计算。初始电池电量的补充成本与排放未计入，比较时请核对期末 SOC。</p></section></section>
+<section class="page" id="model" hidden><div class="heading"><div><div class="kicker">MODEL NOTES</div><h1>模型手册</h1><p class="muted">计算口径、示例参数与适用边界</p></div></div>
+<div class="stack">
+<section class="card pad model-section"><h2>研究范围</h2><p>依据《基于风光热储油气井酸化全流程负载弹性供应研究》的三阶段电热分离思路，构建灰岩场景的简化时序模型。默认时长为注液 4 h、关井 12 h、返排 8 h。网页使用假设气象与负荷曲线。</p><div class="notice">本工具仅供研究展示。模型不预测酸岩反应、井下压力或改造效果，也不控制现场设备。</div></section>
+<section class="card pad model-section"><h2>电力与热量</h2><div class="formula">泵组电功率 P = 16.67 × Δp × Q / η　[kW]</div><p class="muted">压差单位 MPa，流量单位 m³/min，η 为综合效率。注液曲线采用归一化时段系数表达负荷变化。</p><div class="formula">返排可用热功率 = ρ × q × cₚ × ΔT / 3600　[kW]</div><p class="muted">ρ = 1000 kg/m³，q 单位 m³/h，cₚ = 4 kJ/(kg·K)。回收热取可用热 × 0.85、设备容量及当期热需求的最小值。缺热用效率 0.95 的电加热补足。</p></section>
+<section class="card pad model-section"><h2>风光与储能</h2><div class="formula">SOC 下一时刻 = SOC + (充电功率 × η − 放电功率 / η) × Δt / 容量</div><p class="muted">风机额定 200 kW，切入、额定、切出风速分别为 3、12、25 m/s。光伏面积 1000 m²，效率 20%，温度系数 −0.004/°C。风光优先供负荷，多余电量在 PCS 和 SOC 限制内充电，缺额优先放电，剩余由电网供给。SOC 限制为 20%–90%。</p></section>
+<section class="card pad model-section"><h2>数据与限制</h2><p class="muted">负荷、气象、设备容量与电网排放因子为可调整示例。每步按 1 小时积分，未建模启动瞬态、管路热损、储热动态、换热温差约束及设备故障。实际工程需使用实测数据校准，并核实换热温度条件与安全边界。</p></section>
+</div></section>
+<footer class="foot">云合 · 多能协同实验室　/　研究展示工具　·　所有计算在浏览器本地完成</footer>
+</main></div></div>
+<script>
+const $=id=>document.getElementById(id), f=(n,d=1)=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:d});
+const initial={mode:'integrated',pressure:30,flow:1,pumpEff:.85,injHeat:30,shHeat:152.4,aux:6,fbElec:30,fbHeat:30,fbFlow:10,delta:5,heatCap:100,wind:8,sun:800,temp:25,capacity:600,pcs:350,soc:60,eff:.95,carbon:.55};
+let a={...initial}, chartType='power', hour=2, result, saved=[];
+try{saved=JSON.parse(localStorage.getItem('yunhe-studio-scenarios')||'[]');if(!Array.isArray(saved))saved=[]}catch{}
+const fields=[
+['注液负荷',[['pressure','压差','MPa',1,50,1],['flow','流量','m³/min',.1,2,.1],['pumpEff','泵效率','',.5,1,.01],['injHeat','预热需求','kW',0,150,1]]],
+['关井与返排',[['shHeat','关井补热','kW',0,300,.1],['aux','关井辅助电力','kW',0,40,1],['fbElec','返排电负荷','kW',0,100,1],['fbHeat','返排热需求','kW',0,150,1],['fbFlow','返排流量','m³/h',0,30,.5],['delta','可用温差','°C',0,30,.5],['heatCap','换热上限','kW',0,300,1]]],
+['风光条件',[['wind','平均风速','m/s',0,25,.5],['sun','峰值辐照度','W/m²',0,1200,10],['temp','组件温度','°C',-10,80,1]]],
+['储能与核算',[['capacity','电池容量','kWh',50,3000,10],['pcs','变流器上限','kW',0,800,5],['soc','初始 SOC','%',20,90,1],['eff','充放电效率','',.8,1,.01],['carbon','电网排放因子','kg/kWh',0,1.2,.01]]]];
+function controls(){ $('mode').value=a.mode;$('controls').innerHTML=fields.map(([title,fs])=>'<div class="group"><h3>'+title+'</h3>'+fs.map(([k,n,u,min,max,step])=>'<div class="field"><label for="'+k+'">'+n+'<output id="v'+k+'">'+f(a[k],2)+' '+u+'</output></label><input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+a[k]+'"></div>').join('')+'</div>').join('');
+fields.forEach(([,fs])=>fs.forEach(([k,n,u])=>{$(k).oninput=e=>{a[k]=+e.target.value;$('v'+k).textContent=f(a[k],2)+' '+u;update()}}))}
+function simulate(p){
+let rows=[],soc=p.soc,tot={electric:0,heat:0,grid:0,recovered:0,curtail:0,renew:0,base:0};
+for(let t=0;t<24;t++){
+let stage=t<4?0:t<16?1:2;
+let factor=stage===0?[.8,1,1,.85][t]:1;
+let electric=stage===0?16.67*p.pressure*p.flow/p.pumpEff*factor:stage===1?p.aux:p.fbElec;
+let heat=stage===0?p.injHeat:stage===1?p.shHeat:p.fbHeat;
+let windSpeed=Math.max(0,p.wind*(1+.22*Math.sin((t-3)*Math.PI/6)));
+let wind=windSpeed<3||windSpeed>=25?0:windSpeed>=12?200:200*(windSpeed**3-27)/(1728-27);
+let pv=Math.max(0,.2*1000*p.sun/1000*Math.max(0,Math.sin((t-6)*Math.PI/12))*(1-.004*(p.temp-25)));
+let recovered=p.mode==='integrated'&&stage===2?Math.min(1000*p.fbFlow*4*p.delta/3600*.85,p.heatCap,heat):0;
+let demand=electric+(heat-recovered)/.95,renew=p.mode==='baseline'?0:wind+pv,direct=Math.min(demand,renew);
+let discharge=p.mode==='integrated'?Math.min(Math.max(0,demand-direct),p.pcs,Math.max(0,(soc-20)/100*p.capacity)*p.eff):0;
+let charge=p.mode==='integrated'?Math.min(Math.max(0,renew-demand),p.pcs,Math.max(0,(90-soc)/100*p.capacity)/p.eff):0;
+let grid=Math.max(0,demand-direct-discharge),curtail=Math.max(0,renew-direct-charge);
+let startSoc=soc;soc=Math.min(90,Math.max(20,soc+(charge*p.eff-discharge/p.eff)/p.capacity*100));
+let row={t,stage,electric,heat,wind,pv,recovered,demand,renew,direct,discharge,charge,grid,curtail,soc,startSoc,base:electric+heat/.95};
+rows.push(row);Object.keys(tot).forEach(k=>tot[k]+=row[k]);
+}return {rows,tot,endSoc:soc};
+}
+const colors={electric:'#3984bc',heat:'#d47a36',renew:'#087c65',grid:'#7864a8',direct:'#087c65',discharge:'#3984bc',charge:'#d47a36',soc:'#087c65'};
+const names={electric:'电负荷',heat:'热需求',renew:'风光出力',grid:'外购电',direct:'风光直供',discharge:'电池放电',charge:'电池充电',soc:'SOC'};
+function chart(id,rows,keys,unit){
+let W=640,H=230,L=48,R=13,T=14,B=32,max=Math.max(1,...rows.flatMap(r=>keys.map(k=>r[k])))*1.12;
+let x=t=>L+t/23*(W-L-R),y=v=>H-B-v/max*(H-T-B);
+let grid=Array.from({length:5},(_,i)=>{let v=max*i/4;return '<path d="M'+L+' '+y(v)+'H'+(W-R)+'" stroke="#dce5df"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+f(v,0)+'</text>'}).join('');
+let bands=[[0,3,'#dbe9f1'],[4,15,'#f6eadb'],[16,23,'#e2eee0']].map(([s,e,c])=>'<rect x="'+x(s)+'" y="'+T+'" width="'+(x(e)-x(s))+'" height="'+(H-T-B)+'" fill="'+c+'" opacity=".38"/>').join('');
+let lines=keys.map(k=>'<path d="'+rows.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(r[k]).toFixed(1)).join(' ')+'" fill="none" stroke="'+colors[k]+'" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>').join('');
+let ticks=[0,4,8,12,16,20,23].map(t=>'<text x="'+x(t)+'" y="'+(H-10)+'" text-anchor="middle">'+t+'h</text>').join('');
+$(id).innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="逐时曲线，单位 '+unit+'">'+bands+grid+lines+ticks+'</svg>';
+}
+function metrics(id){let r=result, items=[['全程电负荷',r.tot.electric,'kWh'],['外购电量',r.tot.grid,'kWh'],['回收热量',r.tot.recovered,'kWh'],['期末电池 SOC',r.endSoc,'%']];
+$(id).innerHTML=items.map(([n,v,u])=>'<div class="card metric"><div class="label">'+n+'</div><strong>'+f(v,1)+'</strong> <span class="unit">'+u+'</span></div>').join('')}
+function update(){result=simulate(a);metrics('overviewMetrics');metrics('simMetrics');chart('overviewChart',result.rows,['electric','heat','renew'],'kW');let keys=chartType==='power'?['electric','heat','renew']:chartType==='balance'?['grid','direct','discharge','charge']:['soc'];chart('simChart',result.rows,keys,chartType==='soc'?'%':'kW');
+$('simLegend').innerHTML=keys.map(k=>'<span><i style="background:'+colors[k]+'"></i>'+names[k]+(k==='soc'?' %':' kW')+'</span>').join('');
+let rows=result.rows;$('stageTable').innerHTML=['高压注液','关井反应','返排助排'].map((n,i)=>{let rs=rows.filter(r=>r.stage===i),sum=k=>f(rs.reduce((s,r)=>s+r[k],0));return '<tr><td>'+n+'</td><td>'+sum('electric')+'</td><td>'+sum('heat')+'</td><td>'+sum('grid')+'</td><td>'+sum('recovered')+'</td></tr>'}).join('');snapshot();
+}
+function snapshot(){let r=result.rows[hour];$('timeTag').textContent=String(hour).padStart(2,'0')+':00 – '+String(hour+1).padStart(2,'0')+':00';$('stageTag').textContent=['高压注液','关井反应','返排助排'][r.stage];
+let parts=[['风光直供',r.direct,'#087c65'],['电池放电',r.discharge,'#3984bc'],['外购电',r.grid,'#7864a8']];
+$('snapshot').innerHTML='<div class="meter">'+parts.map(([,v,c])=>'<i style="width:'+(r.demand?100*v/r.demand:0)+'%;background:'+c+'"></i>').join('')+'</div>'+parts.map(([n,v])=>'<div class="balance-row"><span class="muted">'+n+'</span><b>'+f(v)+' kW</b></div>').join('')+'<div class="balance-row"><span class="muted">回收热 / 电池 SOC</span><b>'+f(r.recovered)+' kW / '+f(r.soc)+'%</b></div>'}
+function persist(){try{localStorage.setItem('yunhe-studio-scenarios',JSON.stringify(saved))}catch{}}
+function compare(){ $('count').textContent=saved.length+' 个方案';let max=Math.max(1,...saved.map(v=>v.tot.grid));
+$('compareBars').innerHTML=saved.length?saved.map((v,i)=>'<div style="margin:10px 0"><div class="balance-row"><b>方案 '+(i+1)+' · '+({integrated:'多能协同',renewable:'风光直供',baseline:'常规电网'}[v.a.mode])+'</b><span>'+f(v.tot.grid)+' kWh</span></div><div class="meter"><i style="width:'+100*v.tot.grid/max+'%;background:#087c65"></i></div></div>').join(''):'<p class="muted">暂无保存的方案。进入时序仿真后可保存当前参数。</p>';
+$('compareTable').innerHTML=saved.map((v,i)=>'<tr><td>方案 '+(i+1)+'</td><td>'+f(v.tot.grid)+'</td><td>'+f(v.tot.recovered)+'</td><td>'+f(v.tot.curtail)+'</td><td>'+f(Math.max(0,v.tot.base-v.tot.grid)*v.a.carbon)+'</td><td><button data-load="'+i+'">载入</button> <button data-del="'+i+'">删除</button></td></tr>').join('');
+document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{a={...initial,...saved[+b.dataset.load].a};controls();update();go('sim')});
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saved.splice(+b.dataset.del,1);persist();compare()});
+}
+function go(page){document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==page);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent={overview:'系统总览',sim:'时序仿真',compare:'方案对比',model:'模型手册'}[page];if(page==='compare')compare();window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('mode').onchange=e=>{a.mode=e.target.value;update()};$('reset').onclick=()=>{a={...initial};controls();update()};
+$('hour').oninput=e=>{hour=+e.target.value;snapshot()};
+document.querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>{chartType=b.dataset.chart;document.querySelectorAll('[data-chart]').forEach(x=>x.classList.toggle('active',x===b));update()});
+$('save').onclick=()=>{saved.push({a:{...a},tot:{...result.tot},endSoc:result.endSoc});persist();go('compare')};
+$('csv').onclick=()=>{let keys=['t','stage','electric','heat','wind','pv','recovered','direct','discharge','charge','grid','curtail','soc'];let labels=['小时','阶段','电负荷_kW','热需求_kW','风电_kW','光伏_kW','回收热_kW','直供_kW','放电_kW','充电_kW','外购电_kW','弃电_kW','SOC_%'];let csv='\ufeff'+[labels.join(','),...result.rows.map(r=>keys.map(k=>k==='stage'?['高压注液','关井反应','返排助排'][r[k]]:Number(r[k].toFixed(3))).join(','))].join('\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let el=document.createElement('a');el.href=url;el.download='云合_时序仿真.csv';el.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+controls();update();compare();
+</script>
+</body>
+</html>
